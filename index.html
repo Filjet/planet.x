@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070b18">
+  <title>planet.x — Купи свой мир</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- 1. Шапка сайта: логотип, навигация и переход в корзину -->
+<header class="topbar">
+  <div class="container nav">
+    <a class="brand" href="#home">planet<span>.</span>x</a>
+    <nav class="navlinks"><a href="#catalog">Каталог</a><a href="#promotions">Акции</a><a href="#about">О проекте</a><a href="#how">Как купить</a></nav>
+    <div class="nav-actions"><button class="icon-btn" id="openCart" aria-label="Открыть корзину">Корзина <span class="cart-count" id="cartCount">0</span></button><a class="btn" href="#catalog">Выбрать планету ↗</a><button class="icon-btn menu-btn" id="mobileMenu" aria-label="Меню">☰</button></div>
+  </div>
+</header>
+
+<!-- 2. Основное содержимое сайта -->
+<main>
+  <!-- 2.1. Главный экран с презентацией магазина -->
+  <div class="container hero" id="home">
+    <div>
+      <div class="eyebrow">Межпланетная торговая площадка</div>
+      <h1>ТВОЙ МИР.<br><span>ТВОИ ПРАВИЛА.</span></h1>
+      <p class="hero-copy">От мечты о собственном мире до галактических масштабов — выбери планету, которая станет символом твоих самых смелых амбиций.</p>
+      <div class="hero-buttons"><a class="btn" href="#catalog">Исследовать каталог&nbsp; →</a><a class="btn secondary" href="#about">Узнать больше</a></div>
+      <div class="hero-meta"><div class="metric"><strong>19</strong><small>Космических объектов</small></div><div class="metric"><strong>4</strong><small>Категории каталога</small></div><div class="metric"><strong>∞</strong><small>Возможностей</small></div></div>
+    </div>
+    <div class="hero-art" aria-label="Фантастическое изображение планеты">
+      <div class="orbit"></div><div class="orbit two"></div><img class="hero-planet" src="images/earth.svg" alt="Минималистичное изображение Земли">
+      <div class="float-tag tag-one"><b>NEW FRONTIER</b>Твой следующий адрес — космос</div>
+      <div class="float-tag tag-two"><b>01 / SOL SYSTEM</b>Исследуй. Выбирай. Владей.</div>
+    </div>
+  </div>
+  <!-- 2.3. Каталог: карточки планет создаются JavaScript -->
+  <section id="catalog"><div class="container">
+    <div class="section-head"><div><div class="eyebrow">Найди свой мир</div><h2>КАТАЛОГ КОСМОСА</h2><p>Планеты, звёзды, чёрные дыры и сказочные астероиды — выбери свой необычный мир.</p></div><div class="badge">Коллекция SOL-01</div></div>
+    <div class="filters">
+      <button class="filter active" data-filter="all">Все объекты</button><button class="filter" data-filter="planet">Планеты</button><button class="filter" data-filter="blackhole">Чёрные дыры</button><button class="filter" data-filter="star">Звёзды</button><button class="filter" data-filter="asteroid">Астероиды</button>
+      <div class="search"><input id="searchInput" type="search" placeholder="Найти космический объект..." aria-label="Поиск космического объекта"></div>
+    </div>
+    <div class="grid" id="planetGrid"></div>
+  </div></section>
+
+
+  <!-- Акционные предложения planet.x -->
+  <section id="promotions"><div class="container">
+    <div class="section-head"><div><div class="eyebrow">Выгодные предложения</div><h2>КОСМИЧЕСКИЕ АКЦИИ</h2><p>Поймай удачный момент — некоторые миры сейчас особенно выгодны.</p></div></div>
+    <div class="promo-grid">
+      <article class="promo-card promo-featured"><span class="promo-label">ПОДАРОК</span><h3>Купи Марс — получи 2 спутника!</h3><p>Фобос и Деймос отправятся вместе с Красной планетой. Доплачивать не нужно.</p><button class="btn" onclick="addToCart('mars');openCart()">Забрать предложение →</button></article>
+      <article class="promo-card"><span class="promo-label">−15%</span><h3>Сатурн по специальной цене</h3><p>Планета с роскошными кольцами стала доступнее. Скидка уже учтена в каталоге.</p><button class="btn secondary" onclick="addToCart('saturn');openCart()">Выбрать Сатурн →</button></article>
+      <article class="promo-card"><span class="promo-label">−40%</span><h3>Denis-a408 — редкий лот</h3><p>Авторский астероид со скидкой 40%. Коллекционное предложение planet.x.</p><button class="btn secondary" onclick="addToCart('denis-a408');openCart()">Купить со скидкой →</button></article>
+    </div>
+  </div></section>
+
+  <!-- 2.4. Рекламный блок с подробностями о Сатурне -->
+  <section id="about"><div class="container"><div class="feature">
+    <div><div class="eyebrow">Особое предложение</div><h2>САТУРН — КОГДА ОБЫЧНОГО МАЛО</h2><p class="object-poem">Продаётся модный бренд —
+В моде главный тренд-момент!
+Сам в полоску, с ободком,
+Будто шляпа с ветерком.
+Забирайте на витрину —
+Будет стильная картина!</p>
+      <div class="feature-points"><div class="point"><b>116 460 км</b><small>Диаметр планеты</small></div><div class="point"><b>~29,4 года</b><small>Один оборот вокруг Солнца</small></div></div>
+      <button class="btn" style="margin-top:25px" onclick="showDetails('saturn')">Рассмотреть Сатурн →</button>
+    </div>
+    <div class="feature-art"><img class="planet-image feature-planet" src="images/saturn.svg" alt="Планета Сатурн с кольцами"></div>
+  </div></div></section>
+
+  <!-- 2.5. Инструкция из трёх шагов по оформлению заказа -->
+  <section id="how"><div class="container"><div class="section-head"><div><div class="eyebrow">Просто и понятно</div><h2>КАК ЭТО РАБОТАЕТ</h2><p>Всего три шага отделяют тебя от статуса межпланетного владельца.</p></div></div>
+    <div class="steps"><div class="step"><div class="step-num">01</div><h3>ВЫБЕРИ ПЛАНЕТУ</h3><p>Изучи каталог, сравни характеристики и найди мир, который тебе по душе.</p></div><div class="step"><div class="step-num">02</div><h3>ДОБАВЬ В КОРЗИНУ</h3><p>Собери свою космическую коллекцию и проверь итоговую стоимость заказа.</p></div><div class="step"><div class="step-num">03</div><h3>ПОЛУЧИ СЕРТИФИКАТ</h3><p>Оформи заявку и получи красивый цифровой сертификат межпланетного владельца.</p></div></div>
+  </div></section>
+
+  <!-- 2.6. Интересные числовые факты о Солнечной системе -->
+  <section><div class="container"><div class="section-head"><div><div class="eyebrow">Космос в цифрах</div><h2>НЕВЕРОЯТНЫЕ МАСШТАБЫ</h2><p>Немного фактов, чтобы почувствовать размер нашего космического соседства.</p></div></div>
+    <div class="facts"><div class="fact"><strong>149,6 млн</strong><span>Километров — среднее расстояние от Земли до Солнца</span></div><div class="fact"><strong>4,6 млрд</strong><span>Лет — примерный возраст Солнечной системы</span></div><div class="fact"><strong>8</strong><span>Планет обращаются вокруг нашего Солнца</span></div><div class="fact"><strong>1 звезда</strong><span>Солнце — центр нашей планетной системы</span></div></div>
+  </div></section>
+
+</main>
+
+<!-- 3. Подвал: ссылки, описание и учебное примечание -->
+<footer><div class="container"><div class="footer-main"><div><a class="brand" href="#home">planet<span>.</span>x</a><p class="footer-note">Торговая площадка для тех, кто смотрит дальше горизонта. Исследуй Солнечную систему и выбирай свой любимый мир.</p></div><div class="footer-links"><a href="#catalog">Каталог</a><a href="#promotions">Акции</a><a href="#about">О проекте</a><a href="#how">Как купить</a></div></div><div class="copyright">© 2026 planet.x · Учебный концепт-проект. Продажа планет вымышленная.</div></div></footer>
+
+<!-- 4. Затемнение экрана и выдвижная панель корзины -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="cartDrawer" aria-label="Корзина">
+  <div class="drawer-head"><h2>ТВОЯ КОРЗИНА</h2><button class="close" id="closeCart" aria-label="Закрыть">×</button></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot"><div class="total"><span>Итого</span><strong id="cartTotal">$0</strong></div><button class="btn" style="width:100%" id="checkoutBtn">Оформить заказ →</button><p class="notice" style="margin:12px 0 0">* Все цены условные. Оформление заказа демонстрационное.</p></div>
+</aside>
+
+<!-- 5. Модальное окно с характеристиками выбранной планеты -->
+<div class="modal-wrap" id="detailModal"><div class="modal"><div class="modal-head"><span class="eyebrow">Досье объекта</span><button class="close" onclick="closeModal('detailModal')">×</button></div><div id="detailBody"></div></div></div>
+<!-- 6. Модальное окно с формой оформления заказа -->
+<div class="modal-wrap" id="checkoutModal"><div class="modal"><div class="modal-head"><span class="eyebrow">Финальный этап</span><button class="close" onclick="closeModal('checkoutModal')">×</button></div><h2 style="font-size:22px;margin:18px 0 8px">ОФОРМЛЕНИЕ ЗАКАЗА</h2><p style="font-size:12px;color:var(--muted)">Заполни данные, чтобы получить свой космический сертификат.</p>
+<form class="checkout-form" id="checkoutForm"><label>Твоё имя<input name="name" required minlength="2" placeholder="Например, Алекс"></label><label>Электронная почта<input type="email" name="email" required placeholder="you@example.com"></label><label>Название твоей космической империи (необязательно)<input name="empire" placeholder="Империя звёзд"></label><label><span><input type="checkbox" required style="width:auto;display:inline;margin-right:8px">Я понимаю, что это учебная симуляция, а не реальная продажа планет.</span></label><button class="btn" type="submit">Подтвердить заявку →</button><p class="notice">Данные никуда не отправляются и используются только для демонстрации на этой странице.</p></form></div></div>
+<!-- 7. Модальное окно успешного оформления и сертификат -->
+<div class="modal-wrap" id="successModal"><div class="modal" style="text-align:center"><div style="font-size:45px;margin:12px">✦</div><div class="eyebrow" style="justify-content:center">Миссия выполнена</div><h2 style="font-size:24px;margin:17px 0">ПОЗДРАВЛЯЕМ, <span id="successName" style="color:var(--cyan)"></span>!</h2><p id="successText" style="color:var(--muted);font-size:13px;line-height:1.7"></p><div style="border:1px dashed rgba(98,232,244,.45);border-radius:14px;padding:18px;margin:20px 0"><div class="eyebrow" style="justify-content:center">Сертификат № PX-2026-001</div><strong style="font:600 13px Orbitron;display:block;margin-top:10px">ГРАЖДАНИН СОЛНЕЧНОЙ СИСТЕМЫ</strong></div><button class="btn" onclick="closeModal('successModal')">Отлично!</button></div></div>
+<!-- 8. Контейнер для коротких уведомлений пользователю -->
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 240"><defs>
+<radialGradient id="disk"><stop offset="0" stop-color="#fff5c9"/><stop offset=".18" stop-color="#ffd18a"/><stop offset=".42" stop-color="#ff8845"/><stop offset=".68" stop-color="#a94bdb"/><stop offset=".88" stop-color="#4c79d8"/><stop offset="1" stop-color="#18264c" stop-opacity="0"/></radialGradient>
+<radialGradient id="hole"><stop offset=".7" stop-color="#000"/><stop offset=".9" stop-color="#02030a"/><stop offset="1" stop-color="#11182b"/></radialGradient>
+<linearGradient id="lens"><stop stop-color="#fff4c8"/><stop offset=".4" stop-color="#ff9d59"/><stop offset=".75" stop-color="#a56cff"/><stop offset="1" stop-color="#69cfff"/></linearGradient>
+<filter id="blur"><feGaussianBlur stdDeviation="7"/></filter></defs>
+<ellipse cx="150" cy="120" rx="130" ry="43" fill="none" stroke="#f08c56" stroke-width="24" opacity=".4" filter="url(#blur)" transform="rotate(-13 150 120)"/>
+<ellipse cx="150" cy="120" rx="124" ry="38" fill="none" stroke="url(#disk)" stroke-width="27" transform="rotate(-13 150 120)"/>
+<ellipse cx="150" cy="120" rx="111" ry="31" fill="none" stroke="#fff0c4" stroke-width="3" opacity=".8" transform="rotate(-13 150 120)"/>
+<circle cx="150" cy="120" r="63" fill="url(#hole)"/><circle cx="150" cy="120" r="63" fill="none" stroke="url(#lens)" stroke-width="3.5"/>
+<path d="M92 93 Q150 66 208 93 M91 147 Q150 174 209 147" fill="none" stroke="#fff4d6" stroke-width="5" opacity=".65" filter="url(#blur)"/></svg>

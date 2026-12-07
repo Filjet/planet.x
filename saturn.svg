@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 240"><defs>
+<radialGradient id="planet" cx="34%" cy="27%" r="78%"><stop stop-color="#fff0c8"/><stop offset=".35" stop-color="#d9b985"/><stop offset=".72" stop-color="#b58c5c"/><stop offset="1" stop-color="#614b3b"/></radialGradient>
+<linearGradient id="bands" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f8e6c1"/><stop offset=".2" stop-color="#b78e61"/><stop offset=".36" stop-color="#e6c99b"/><stop offset=".52" stop-color="#98714f"/><stop offset=".68" stop-color="#e3c69a"/><stop offset=".84" stop-color="#a77c54"/><stop offset="1" stop-color="#5c493b"/></linearGradient>
+<linearGradient id="ring"><stop stop-color="#f4e3c4"/><stop offset=".25" stop-color="#a98a66"/><stop offset=".5" stop-color="#f5dfb7"/><stop offset=".72" stop-color="#8b7058"/><stop offset="1" stop-color="#e5cda9"/></linearGradient>
+<clipPath id="ball"><circle cx="150" cy="119" r="72"/></clipPath></defs>
+<ellipse cx="150" cy="120" rx="137" ry="43" transform="rotate(-17 150 120)" fill="none" stroke="#8b7358" stroke-width="24" opacity=".65"/>
+<ellipse cx="150" cy="120" rx="137" ry="43" transform="rotate(-17 150 120)" fill="none" stroke="url(#ring)" stroke-width="15"/>
+<ellipse cx="150" cy="120" rx="119" ry="34" transform="rotate(-17 150 120)" fill="none" stroke="#f4e4c9" stroke-width="2" opacity=".7"/>
+<circle cx="150" cy="119" r="72" fill="url(#planet)"/><g clip-path="url(#ball)"><rect x="76" y="46" width="148" height="148" fill="url(#bands)" opacity=".8"/>
+<path d="M72 78 Q150 69 228 81 M72 98 Q150 88 228 101 M72 132 Q150 122 228 135 M72 158 Q150 149 228 161" fill="none" stroke="#f8e8c9" stroke-width="8" opacity=".3"/>
+<path d="M72 112 Q150 103 228 115 M72 146 Q150 137 228 149" fill="none" stroke="#72563f" stroke-width="6" opacity=".25"/></g>
+<path d="M20 135 Q150 205 280 92" fill="none" stroke="#f2dfbf" stroke-width="10"/><path d="M17 139 Q150 211 283 96" fill="none" stroke="#9e8060" stroke-width="2"/></svg>

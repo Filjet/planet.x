@@ -1,0 +1,84 @@
+/* PLANET MARKET — стили сайта.
+   Файл отвечает за цвета, расположение блоков, карточки, анимации и адаптивность. */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800&display=swap');
+    /* 1. Цветовая палитра, размеры и общие переменные темы */
+:root{--bg:#070b18;--panel:#10172b;--panel2:#151e36;--line:rgba(151,177,255,.15);--muted:#91a0bf;--text:#f4f6ff;--cyan:#62e8f4;--violet:#9a7cff;--pink:#ef7ad8;--gold:#ffd28a;--radius:22px}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;background:radial-gradient(ellipse at 12% 8%,rgba(66,91,190,.18),transparent 34%),radial-gradient(ellipse at 88% 40%,rgba(119,56,175,.14),transparent 32%),#070b18}
+    body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.34;background-image:radial-gradient(1px 1px at 12% 19%,#fff 98%,transparent),radial-gradient(1px 1px at 78% 12%,#b5dfff 98%,transparent),radial-gradient(1px 1px at 42% 72%,#fff 98%,transparent),radial-gradient(2px 2px at 89% 83%,#fff 98%,transparent),radial-gradient(1px 1px at 23% 91%,#9fbaff 98%,transparent),radial-gradient(1px 1px at 66% 47%,#fff 98%,transparent);background-size:380px 330px}
+    a{color:inherit;text-decoration:none} button,input{font:inherit} button{cursor:pointer}
+    /* 3. Контейнеры, шапка сайта и навигация */
+.container{width:min(1160px,calc(100% - 44px));margin:auto}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(7,11,24,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{font:800 19px Orbitron,sans-serif;letter-spacing:1.6px;white-space:nowrap}.brand span{color:var(--cyan)}
+    .navlinks{display:flex;gap:28px;color:#b6c1dc;font-size:13px}.navlinks a:hover{color:var(--cyan)}
+    .nav-actions{display:flex;gap:10px;align-items:center}
+    .icon-btn{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);border-radius:13px;padding:11px 14px;position:relative}
+    .cart-count{position:absolute;top:-7px;right:-7px;background:var(--cyan);color:#06101b;font-size:10px;font-weight:800;border-radius:20px;min-width:19px;height:19px;display:grid;place-items:center}
+    .menu-btn{display:none}
+    .btn{border:0;border-radius:13px;padding:13px 19px;font-weight:700;color:#06101b;background:linear-gradient(110deg,var(--cyan),#a1f4ec);box-shadow:0 8px 28px rgba(98,232,244,.18);transition:.2s}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(98,232,244,.28)}
+    .btn.secondary{background:rgba(255,255,255,.06);color:var(--text);border:1px solid var(--line);box-shadow:none}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--cyan);font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700}
+    .eyebrow:before{content:"";width:22px;height:1px;background:var(--cyan)}
+    h1,h2,h3,p{margin-top:0} h1,h2{font-family:Orbitron,sans-serif}
+    /* 4. Первый экран: заголовок, кнопки, декоративная планета и анимация */
+.hero{min-height:640px;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:30px;padding:72px 0 78px;position:relative}
+    .hero h1{font-size:clamp(38px,5.4vw,70px);line-height:1.12;letter-spacing:-2px;margin:20px 0}.hero h1 span{color:var(--cyan);text-shadow:0 0 35px rgba(98,232,244,.28)}
+    .hero-copy{color:#aab6d1;max-width:510px;line-height:1.8;font-size:16px}.hero-buttons{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+    .hero-meta{display:flex;gap:34px;margin-top:45px}.metric strong{display:block;font:700 22px Orbitron;color:#fff}.metric small{color:var(--muted);font-size:11px}
+    .hero-art{height:470px;position:relative;display:grid;place-items:center}
+    .orbit{position:absolute;border:1px solid rgba(135,180,255,.17);border-radius:50%;width:410px;height:410px;transform:rotate(-22deg)}
+    .orbit.two{width:510px;height:230px;transform:rotate(22deg);border-color:rgba(157,124,255,.22)}
+    .hero-planet{width:310px;height:310px;object-fit:contain;filter:drop-shadow(0 0 42px rgba(63,177,255,.25));animation:float 7s ease-in-out infinite}
+    .float-tag{position:absolute;padding:12px 16px;border:1px solid var(--line);background:rgba(14,22,44,.8);backdrop-filter:blur(12px);border-radius:13px;font-size:11px;color:#c5d2ef;box-shadow:0 12px 35px #020612}
+    .float-tag b{display:block;color:var(--cyan);font:600 12px Orbitron;margin-bottom:4px}.tag-one{top:68px;right:2px}.tag-two{bottom:65px;left:2px}
+    @keyframes float{50%{transform:translateY(-13px)}}
+    /* 6. Общие стили секций, заголовков и каталога */
+section{padding:90px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:34px}.section-head h2{font-size:clamp(26px,3vw,38px);margin:13px 0 8px}.section-head p{color:var(--muted);margin:0;line-height:1.6;max-width:500px;font-size:14px}
+    .filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:25px}.filter{padding:9px 15px;border:1px solid var(--line);border-radius:30px;background:rgba(255,255,255,.035);color:#aebbd7;font-size:12px}.filter.active,.filter:hover{background:rgba(98,232,244,.12);border-color:rgba(98,232,244,.45);color:var(--cyan)}
+    .search{margin-left:auto;position:relative}.search input{width:220px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:30px;padding:10px 15px 10px 37px;color:white;outline:none}.search:before{content:"⌕";position:absolute;left:14px;top:5px;color:var(--muted);font-size:22px}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+    /* 7. Карточки планет, их изображения, цены и кнопки */
+.planet-card{background:linear-gradient(145deg,rgba(21,31,57,.92),rgba(12,18,35,.95));border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.25s;position:relative}
+    .planet-card:hover{transform:translateY(-6px);border-color:rgba(98,232,244,.4);box-shadow:0 18px 50px rgba(0,0,0,.24)}
+    .planet-visual{height:190px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 90%,rgba(73,104,181,.17),transparent 65%)}
+    .planet-visual:after{content:"";position:absolute;inset:auto 10% 18px;height:1px;background:linear-gradient(90deg,transparent,rgba(130,168,255,.18),transparent)}
+    .planet-image{width:142px;height:142px;object-fit:contain;filter:drop-shadow(0 9px 18px rgba(0,0,0,.24));transition:transform .35s ease}.planet-card:hover .planet-image{transform:scale(1.07) rotate(-3deg)}
+    .planet-info{padding:18px}.planet-top{display:flex;justify-content:space-between;align-items:center}.planet-top h3{font:600 15px Orbitron;margin:0}.planet-type{color:var(--muted);font-size:10px;margin-top:5px}.planet-price{font:600 15px Orbitron;color:var(--cyan);margin:17px 0 13px}.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}.details-link{font-size:11px;color:#b5c3e1}.add-btn{background:rgba(98,232,244,.1);border:1px solid rgba(98,232,244,.25);color:var(--cyan);border-radius:10px;padding:9px 12px;font-size:11px;font-weight:700}.add-btn:hover{background:var(--cyan);color:#06101b}
+    .badge{font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--gold);border:1px solid rgba(255,210,138,.25);border-radius:20px;padding:5px 8px}
+    /* 8. Рекламный блок выбранной планеты и преимущества */
+.feature{background:linear-gradient(115deg,rgba(22,31,58,.92),rgba(14,20,39,.85));border:1px solid var(--line);border-radius:28px;padding:46px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;overflow:hidden;position:relative}
+    .feature h2{font-size:30px;line-height:1.3}.feature p{color:var(--muted);line-height:1.8;font-size:14px}.feature-art{height:260px;display:grid;place-items:center;position:relative}.feature-art .feature-planet{width:290px;height:290px;filter:drop-shadow(0 12px 28px rgba(230,186,115,.2))}
+    .feature-points{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:25px}.point{border-left:2px solid var(--cyan);padding-left:12px}.point b{display:block;font:600 13px Orbitron}.point small{color:var(--muted);font-size:10px}
+    /* 9. Блок инструкции покупки, факты и FAQ */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.step{padding:25px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.025)}.step-num{font:700 24px Orbitron;color:var(--cyan);opacity:.85}.step h3{font:600 14px Orbitron;margin:17px 0 9px}.step p{color:var(--muted);font-size:12px;line-height:1.7;margin:0}
+    .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.fact{padding:22px;border-radius:17px;background:rgba(255,255,255,.035);border:1px solid var(--line)}.fact strong{font:700 24px Orbitron;color:var(--cyan);display:block;margin-bottom:8px}.fact span{font-size:11px;color:var(--muted);line-height:1.5}
+    /* 10. Подвал сайта */
+footer{border-top:1px solid var(--line);padding:38px 0 25px;color:var(--muted)}.footer-main{display:flex;justify-content:space-between;gap:25px;align-items:start}.footer-note{max-width:380px;font-size:11px;line-height:1.7;margin-top:13px}.footer-links{display:flex;gap:22px;font-size:12px}.copyright{border-top:1px solid var(--line);margin-top:30px;padding-top:20px;font-size:10px}
+    /* 11. Затемнение фона, боковая корзина и всплывающие окна */
+.overlay{position:fixed;inset:0;background:rgba(1,4,13,.7);backdrop-filter:blur(5px);z-index:40;opacity:0;pointer-events:none;transition:.25s}.overlay.open{opacity:1;pointer-events:auto}
+    .drawer{position:fixed;z-index:50;right:0;top:0;height:100dvh;width:min(440px,100%);background:#0d1428;border-left:1px solid var(--line);padding:25px;transform:translateX(105%);transition:.3s;display:flex;flex-direction:column}.drawer.open{transform:translateX(0)}.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}.drawer h2{font-size:18px;margin:0}.close{background:transparent;border:0;color:white;font-size:25px}.cart-items{overflow:auto;flex:1;padding:15px 0}.cart-item{display:flex;align-items:center;gap:13px;padding:13px 0;border-bottom:1px solid var(--line)}.mini-planet{width:54px;height:54px;object-fit:contain;flex:none}.cart-item-info{flex:1}.cart-item-info b{font:600 12px Orbitron}.cart-item-info small{display:block;color:var(--muted);margin-top:5px;font-size:10px}.qty{display:flex;align-items:center;gap:8px;margin-top:8px}.qty button{background:#1b2947;border:0;color:white;border-radius:6px;width:23px;height:23px}.remove{background:none;border:0;color:#f28caa;font-size:11px}.cart-foot{border-top:1px solid var(--line);padding-top:18px}.total{display:flex;justify-content:space-between;margin-bottom:16px;font-size:13px}.total strong{font:700 17px Orbitron;color:var(--cyan)}.empty{text-align:center;color:var(--muted);padding:70px 15px;font-size:13px;line-height:1.8}
+    /* 12. Окна подробностей планеты, оформления и подтверждения заказа */
+.modal-wrap{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:.2s}.modal-wrap.open{opacity:1;pointer-events:auto}.modal{width:min(650px,100%);max-height:90dvh;overflow:auto;background:#111a31;border:1px solid var(--line);border-radius:24px;padding:27px;box-shadow:0 25px 90px #0009;transform:translateY(12px);transition:.2s}.modal-wrap.open .modal{transform:none}.modal-head{display:flex;justify-content:space-between;align-items:center}.modal-content{display:grid;grid-template-columns:180px 1fr;gap:25px;align-items:center;margin-top:18px}.modal-planet{height:180px;display:grid;place-items:center;background:radial-gradient(circle,rgba(98,232,244,.1),transparent 70%);border-radius:18px}.modal-planet-image{width:160px;height:160px;object-fit:contain}.modal-content h2{font-size:23px}.modal-content p{color:var(--muted);font-size:13px;line-height:1.7}.specs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:15px 0}.spec{background:rgba(255,255,255,.04);padding:10px;border-radius:10px}.spec small{display:block;color:var(--muted);font-size:9px}.spec b{font-size:11px}
+    .checkout-form{display:grid;gap:13px;margin-top:18px}.checkout-form label{font-size:11px;color:#b8c5e1}.checkout-form input,.checkout-form textarea{display:block;width:100%;margin-top:6px;background:#0a1123;border:1px solid var(--line);border-radius:10px;padding:12px;color:white;outline:none}.checkout-form input:focus,.checkout-form textarea:focus{border-color:var(--cyan)}.notice{font-size:10px;color:var(--muted);line-height:1.6}/* 13. Всплывающее уведомление и адаптивные настройки */
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:100;background:#142b3a;border:1px solid rgba(98,232,244,.35);padding:13px 19px;border-radius:12px;color:#dffcff;font-size:12px;transition:.25s;box-shadow:0 10px 30px #0008}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.hero{min-height:unset}.hero-art{height:390px}.hero-planet{width:250px;height:250px}.orbit{width:330px;height:330px}.orbit.two{width:410px;height:190px}.facts{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:650px){.container{width:min(100% - 30px,520px)}.nav{height:66px}.navlinks{display:none}.menu-btn{display:inline-block}.brand{font-size:16px}.nav-actions .btn{display:none}.hero{grid-template-columns:1fr;padding:58px 0 35px;gap:0}.hero h1{font-size:43px}.hero-copy{font-size:14px}.hero-art{height:340px;grid-row:1}.hero-planet{width:220px;height:220px}.orbit{width:290px;height:290px}.orbit.two{width:340px;height:155px}.tag-one{right:-2px;top:20px}.tag-two{left:-3px;bottom:24px}.hero-meta{margin-top:30px}.section-head{display:block}.section-head .btn{margin-top:18px}.grid{gap:11px}.planet-visual{height:150px}.planet-image{width:112px;height:112px}.planet-info{padding:13px}.planet-top h3{font-size:12px}.planet-price{font-size:12px}.add-btn{padding:8px}.feature{grid-template-columns:1fr;padding:25px;gap:10px}.feature-art{height:200px;grid-row:1}.feature-art .feature-planet{width:220px;height:220px}.feature h2{font-size:24px}.steps{grid-template-columns:1fr}.facts{gap:9px}.fact{padding:16px}.fact strong{font-size:19px}.footer-main{display:block}.footer-links{margin-top:20px;flex-wrap:wrap}.modal-content{grid-template-columns:1fr}.modal-planet{height:130px}.modal-planet-image{width:125px;height:125px}.search{margin:0;width:100%}.search input{width:100%}.filters{align-items:center}.search{order:2}.footer-links{gap:14px}}
+
+/* Стихотворные описания в карточке подробностей объекта. */
+.object-poem{white-space:pre-line;font-family:Georgia,serif;font-size:14px!important;line-height:1.75!important;color:#d9e5fb!important;border-left:2px solid var(--cyan);padding:10px 0 10px 14px;margin:12px 0 16px}
+.filters .filter{white-space:nowrap}
+
+/* Акционные карточки, скидки и подарки */
+.old-price{font:400 11px 'DM Sans',sans-serif;color:#8792aa;text-decoration:line-through;margin-right:5px}
+.sale-pill{display:inline-block;vertical-align:middle;background:rgba(255,111,137,.15);border:1px solid rgba(255,111,137,.4);color:#ff91a8;border-radius:20px;padding:4px 7px;font:700 9px 'DM Sans',sans-serif}
+.promo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.promo-card{padding:25px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,rgba(21,31,57,.95),rgba(12,18,35,.96));min-height:220px;display:flex;flex-direction:column;align-items:flex-start}
+.promo-card h3{font:600 16px Orbitron;line-height:1.45;margin:17px 0 10px}.promo-card p{color:var(--muted);font-size:12px;line-height:1.7;flex:1}
+.promo-card .btn{font-size:11px;padding:11px 14px}.promo-featured{border-color:rgba(98,232,244,.42);background:radial-gradient(ellipse at 90% 0,rgba(98,232,244,.14),transparent 55%),linear-gradient(145deg,rgba(21,38,61,.98),rgba(12,18,35,.96))}
+.promo-label{font-size:9px;letter-spacing:1.5px;font-weight:800;color:var(--cyan);border:1px solid rgba(98,232,244,.35);padding:6px 9px;border-radius:30px}
+.gift-note{margin:12px 0;padding:12px 14px;border:1px solid rgba(98,232,244,.3);border-radius:12px;background:rgba(98,232,244,.08);color:#c8faff;font-size:11px;line-height:1.6}
+@media(max-width:800px){.promo-grid{grid-template-columns:1fr}}
