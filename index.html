@@ -8,7 +8,6 @@
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
-    <!-- 1. Шапка сайта: логотип, навигация и переход в корзину -->
     <header class="topbar">
       <div class="container nav">
         <a class="brand" href="#home">planet<span>.</span>x</a>
@@ -24,9 +23,7 @@
       </div>
     </header>
 
-    <!-- 2. Основное содержимое сайта -->
     <main>
-      <!-- 2.1. Главный экран с презентацией магазина -->
       <div class="container hero" id="home">
         <div>
           <div class="eyebrow">Добро пожаловать в planet.x</div>
@@ -55,7 +52,6 @@
           <div class="float-tag tag-two"><b>КОЛЛЕКЦИЯ № 01</b>Смотри. Выбирай. Мечтай.</div>
         </div>
       </div>
-      <!-- 2.3. Каталог: карточки планет создаются JavaScript -->
       <section id="catalog">
         <div class="container">
           <div class="section-head">
@@ -87,8 +83,6 @@
           <div class="grid" id="planetGrid"></div>
         </div>
       </section>
-
-      <!-- Акционные предложения planet.x -->
       <section id="promotions">
         <div class="container">
           <div class="section-head">
@@ -151,7 +145,6 @@
         </div>
       </section>
 
-      <!-- 2.4. Рекламный блок с подробностями о Сатурне -->
       <section id="about">
         <div class="container">
           <div class="feature">
@@ -180,8 +173,6 @@
           </div>
         </div>
       </section>
-
-      <!-- 2.5. Инструкция из трёх шагов по оформлению заказа -->
       <section id="how">
         <div class="container">
           <div class="section-head">
@@ -210,8 +201,6 @@
           </div>
         </div>
       </section>
-
-      <!-- 2.6. Интересные числовые факты о Солнечной системе -->
       <section>
         <div class="container">
           <div class="section-head">
@@ -239,8 +228,6 @@
         </div>
       </section>
     </main>
-
-    <!-- 3. Подвал: ссылки, описание и учебное примечание -->
     <footer>
       <div class="container">
         <div class="footer-main">
@@ -260,8 +247,6 @@
         </div>
       </div>
     </footer>
-
-    <!-- 4. Затемнение экрана и выдвижная панель корзины -->
     <div class="overlay" id="overlay"></div>
     <aside class="drawer" id="cartDrawer" aria-label="Корзина">
       <div class="drawer-head">
@@ -277,8 +262,6 @@
         </p>
       </div>
     </aside>
-
-    <!-- 5. Модальное окно с характеристиками выбранной планеты -->
     <div class="modal-wrap" id="detailModal">
       <div class="modal">
         <div class="modal-head">
@@ -288,7 +271,6 @@
         <div id="detailBody"></div>
       </div>
     </div>
-    <!-- 6. Модальное окно с формой оформления заказа -->
     <div class="modal-wrap" id="checkoutModal">
       <div class="modal">
         <div class="modal-head">
@@ -313,9 +295,9 @@
               required
               placeholder="luchshiy@uchitel.com" /></label
           ><label
-            >Номер карточки с обратной стороны (необязательно)<input
+            >Три цифры с обратной стороны карточки(необязательно)<input
               name="empire"
-              placeholder="Империя звёзд" /></label
+              placeholder="000" /></label
           ><label
             ><span
               ><input
@@ -328,7 +310,6 @@
         </form>
       </div>
     </div>
-    <!-- 7. Модальное окно успешного оформления и сертификат -->
     <div class="modal-wrap" id="successModal">
       <div class="modal" style="text-align: center">
         <div style="font-size: 45px; margin: 12px">✦</div>
@@ -353,7 +334,6 @@
         <button class="btn" onclick="closeModal('successModal')">Отлично!</button>
       </div>
     </div>
-    <!-- 8. Контейнер для коротких уведомлений пользователю -->
     <div class="toast" id="toast" role="status"></div>
 
     <script src="js/main.js" defer></script>
